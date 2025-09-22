@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCommunion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Proxima Nova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 800px;
+                padding: 0 2rem;
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #383f94 0%, #00adee 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(56, 63, 148, 0.3);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #383f94 0%, #00adee 100%);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #2d3478 0%, #0099cc 100%);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .section-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .section-content.active {
+            padding: 1.5rem;
+            max-height: 2000px;
+        }
+
+        .scripture-verse {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+            border-left: 4px solid #383f94;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .scripture-reference {
+            font-weight: 600;
+            color: #383f94;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline;
+            cursor: pointer;
+            color: #00adee;
+            font-weight: 600;
+            border-bottom: 1px dotted #00adee;
+        }
+
+        .tooltip-content {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            max-width: 250px;
+            white-space: normal;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tooltip:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+        }
+
+        .church-father-quote {
+            background: linear-gradient(135deg, #fff8e1 0%, #f3e5ab 100%);
+            border-left: 4px solid #00adee;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: #383f94;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-style: normal;
+        }
+
+        .reflection-area {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .reflection-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .reflection-input:focus {
+            outline: none;
+            border-color: #00adee;
+            box-shadow: 0 0 0 3px rgba(0, 173, 238, 0.1);
+        }
+
+        .quiz-container {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #383f94;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #00adee;
+            background: #f0f9ff;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #383f94, #00adee);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 1rem;
+            width: 12px;
+            height: 12px;
+            background: #00adee;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #00adee;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: #383f94;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #383f94 0%, #00adee 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(56, 63, 148, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #00adee20 0%, #00adee20 100%);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .highlight:hover {
+            background: linear-gradient(120deg, #00adee40 0%, #00adee40 100%);
+        }
+
+        .expandable {
+            margin: 1rem 0;
+        }
+
+        .expand-toggle {
+            background: none;
+            border: none;
+            color: #00adee;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .expand-content.active {
+            max-height: 1000px;
+        }
+
+        footer {
+            background: #383f94;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .tooltip-content {
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                transform: none;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>MyCommunion</h1>
+            <p>Interactive Learning About the Sacred Eucharist</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Introduction Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Introduction to Communion</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>The <span class="tooltip">Sacrament of Communion<span class="tooltip-content">Also known as the Eucharist, from the Greek word "eucharistia" meaning thanksgiving</span></span> stands as the central act of Christian worship, embodying Christ's real presence among His people.</p>
+                    
+                    <p>Communion represents three profound realities:</p>
+                    <ul style="margin: 1rem 0; padding-left: 2rem;">
+                        <li><strong>Christ's Real Presence:</strong> The living Christ meets us in the bread and wine</li>
+                        <li><strong>Covenant Remembrance:</strong> We recall and participate in God's saving work</li>
+                        <li><strong>Spiritual Nourishment:</strong> Our souls are fed and strengthened for Christian living</li>
+                    </ul>
+
+                    <p>Throughout history, this sacred meal has united Christians across cultures, denominations, and centuries, serving as both a memorial of Christ's sacrifice and a foretaste of the heavenly banquet to come.</p>
+                </div>
+            </section>
+
+            <!-- Biblical Foundations Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Biblical Foundations</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>The foundation of Communion rests on Christ's own words and actions during the Last Supper:</p>
+
+                    <div class="scripture-verse">
+                        <span class="highlight" onclick="highlightText(this)">"And he took bread, gave thanks and broke it, and gave it to them, saying, 'This is my body given for you; do this in remembrance of me.' In the same way, after the supper he took the cup, saying, 'This cup is the new covenant in my blood, which is poured out for you.'"</span>
+                        <div class="scripture-reference">Luke 22:19-20</div>
+                    </div>
+
+                    <div class="scripture-verse">
+                        <span class="highlight" onclick="highlightText(this)">"While they were eating, Jesus took bread, and when he had given thanks, he broke it and gave it to his disciples, saying, 'Take and eat; this is my body.' Then he took a cup, and when he had given thanks, he gave it to them, saying, 'Drink from it, all of you. This is my blood of the covenant, which is poured out for many for the forgiveness of sins.'"</span>
+                        <div class="scripture-reference">Matthew 26:26-28</div>
+                    </div>
+
+                    <p>Paul's teaching emphasizes the communal and memorial aspects:</p>
+
+                    <div class="scripture-verse">
+                        <span class="highlight" onclick="highlightText(this)">"For I received from the Lord what I also passed on to you: The Lord Jesus, on the night he was betrayed, took bread, and when he had given thanks, he broke it and said, 'This is my body, which is for you; do this in remembrance of me.' In the same way, after supper he took the cup, saying, 'This cup is the new covenant in my blood; do this, whenever you drink it, in remembrance of me.' For whenever you eat this bread and drink this cup, you proclaim the Lord's death until he comes."</span>
+                        <div class="scripture-reference">1 Corinthians 11:23-26</div>
+                    </div>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">Explore Greek Terms & Cultural Context</button>
+                        <div class="expand-content">
+                            <p><strong><span class="tooltip">Eucharistia (εὐχαριστία)<span class="tooltip-content">Greek word meaning "thanksgiving" - the source of our word "Eucharist"</span></span>:</strong> The thanksgiving prayer Jesus offered over the bread and cup.</p>
+                            
+                            <p><strong><span class="tooltip">Anamnesis (ἀνάμνησις)<span class="tooltip-content">More than mere memory - an active making present of past events</span></span>:</strong> The "remembrance" that makes Christ's sacrifice present to us today.</p>
+                            
+                            <p><strong><span class="tooltip">Koinonia (κοινωνία)<span class="tooltip-content">Deep fellowship and participation in the divine life</span></span>:</strong> The communion or fellowship we share with Christ and one another.</p>
+                            
+                            <p><strong>Cultural Context:</strong> The Last Supper took place during Passover, connecting Christ's sacrifice to Israel's liberation from Egypt and establishing the "new covenant" prophesied by Jeremiah.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Early Church Practice Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Early Church Practice & Witness</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>The early Christian community immediately embraced the practice of Communion as central to their worship and identity:</p>
+
+                    <div class="church-father-quote">
+                        "Take note of those who hold heterodox opinions on the grace of Jesus Christ which has come to us, and see how contrary their opinions are to the mind of God... They abstain from the Eucharist and from prayer because they do not confess that the Eucharist is the flesh of our Savior Jesus Christ."
+                        <div class="quote-author">— Ignatius of Antioch (c. 108 AD)</div>
+                    </div>
+
+                    <div class="church-father-quote">
+                        "And this food is called among us Εὐχαριστία [the Eucharist], of which no one is allowed to partake but the man who believes that the things which we teach are true, and who has been washed with the washing that is for the remission of sins, and unto regeneration, and who is so living as Christ has enjoined."
+                        <div class="quote-author">— Justin Martyr (c. 150 AD)</div>
+                    </div>
+
+                    <div class="church-father-quote">
+                        "What you see is the bread and the chalice; that is what your own eyes report to you. But what your faith obliges you to accept is that the bread is the body of Christ and the chalice is the blood of Christ."
+                        <div class="quote-author">— Augustine of Hippo (c. 400 AD)</div>
+                    </div>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">View Historical Timeline</button>
+                        <div class="expand-content">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-date">30-33 AD</div>
+                                    <strong>The Last Supper</strong> - Jesus institutes the Eucharist with his disciples
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">50-60 AD</div>
+                                    <strong>Apostolic Practice</strong> - Early Christians "break bread" regularly (Acts 2:42)
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">60-70 AD</div>
+                                    <strong>The Didache</strong> - First written instructions for Eucharistic celebration
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">100-110 AD</div>
+                                    <strong>Ignatius of Antioch</strong> - Emphasizes real presence and unity
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">150 AD</div>
+                                    <strong>Justin Martyr</strong> - Detailed description of early liturgy
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Early Practices:</strong></p>
+                    <ul style="margin: 1rem 0; padding-left: 2rem;">
+                        <li><strong>Frequency:</strong> Weekly celebration on "the Lord's Day" (Sunday)</li>
+                        <li><strong>Preparation:</strong> Fasting and prayer before receiving</li>
+                        <li><strong>Community:</strong> Shared meal emphasizing unity and care for the poor</li>
+                        <li><strong>Liturgy:</strong> Readings, prayers, thanksgiving, and distribution</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Theological Themes Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Theological Themes</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>Four central themes emerge from Scripture and tradition regarding the Eucharist:</p>
+
+                    <div style="display: grid; gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: #f8f9ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #383f94;">
+                            <h4 style="color: #383f94; margin-bottom: 0.5rem;">Real Presence of Christ</h4>
+                            <p>Christ is truly present in the consecrated elements, not merely symbolically but substantially, offering himself to believers.</p>
+                        </div>
+                        
+                        <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #00adee;">
+                            <h4 style="color: #00adee; margin-bottom: 0.5rem;">Covenant Remembrance</h4>
+                            <p>The Eucharist makes present Christ's once-for-all sacrifice, connecting us to the new covenant established in his blood.</p>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #383f94;">
+                            <h4 style="color: #383f94; margin-bottom: 0.5rem;">Community Participation</h4>
+                            <p>Communion creates and expresses the unity of the Church as the body of Christ, binding believers together.</p>
+                        </div>
+                        
+                        <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; border-left: 4px solid #00adee;">
+                            <h4 style="color: #00adee; margin-bottom: 0.5rem;">Spiritual Nourishment</h4>
+                            <p>The Eucharist provides spiritual food for the journey of faith, strengthening believers for Christian living.</p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question">Interactive Exercise: Match the Scripture with the Theme</div>
+                        <div id="quiz-area">
+                            <p>Click on a scripture passage, then click on the theme it best represents:</p>
+                            
+                            <div style="margin: 1rem 0;">
+                                <div class="quiz-option scripture-option" data-theme="presence" onclick="selectScripture(this)">
+                                    "This is my body... This is my blood" (Matthew 26:26-28)
+                                </div>
+                                <div class="quiz-option scripture-option" data-theme="remembrance" onclick="selectScripture(this)">
+                                    "Do this in remembrance of me" (Luke 22:19)
+                                </div>
+                                <div class="quiz-option scripture-option" data-theme="community" onclick="selectScripture(this)">
+                                    "Because there is one loaf, we, who are many, are one body" (1 Cor 10:17)
+                                </div>
+                                <div class="quiz-option scripture-option" data-theme="nourishment" onclick="selectScripture(this)">
+                                    "Whoever eats my flesh and drinks my blood has eternal life" (John 6:54)
+                                </div>
+                            </div>
+
+                            <div style="margin: 1rem 0;">
+                                <div class="quiz-option theme-option" data-theme="presence" onclick="selectTheme(this)">
+                                    Real Presence of Christ
+                                </div>
+                                <div class="quiz-option theme-option" data-theme="remembrance" onclick="selectTheme(this)">
+                                    Covenant Remembrance
+                                </div>
+                                <div class="quiz-option theme-option" data-theme="community" onclick="selectTheme(this)">
+                                    Community Participation
+                                </div>
+                                <div class="quiz-option theme-option" data-theme="nourishment" onclick="selectTheme(this)">
+                                    Spiritual Nourishment
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Reflection Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Practical Reflection</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>Take time to reflect on how Communion shapes your faith journey and community life:</p>
+
+                    <div class="reflection-area">
+                        <h4 style="color: #383f94; margin-bottom: 1rem;">Personal Reflection Questions</h4>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="reflection1" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #383f94;">How does participating in Communion affect your relationship with Christ?</label>
+                            <textarea id="reflection1" class="reflection-input" placeholder="Share your thoughts and experiences..."></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="reflection2" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #383f94;">What does the communal aspect of the Eucharist mean to you?</label>
+                            <textarea id="reflection2" class="reflection-input" placeholder="Reflect on community and fellowship..."></textarea>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="reflection3" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: #383f94;">How might you prepare your heart and mind for Communion?</label>
+                            <textarea id="reflection3" class="reflection-input" placeholder="Consider spiritual preparation practices..."></textarea>
+                        </div>
+
+                        <button class="btn" onclick="saveReflections()">Save My Reflections</button>
+                        <button class="btn" onclick="loadReflections()" style="margin-left: 0.5rem; background: linear-gradient(135deg, #6c757d 0%, #495057 100%);">Load Previous Reflections</button>
+                    </div>
+
+                    <div style="background: #e8f4fd; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <p><strong>💡 Reflection Tip:</strong> Consider keeping a spiritual journal to track how your understanding and experience of Communion grows over time. Your reflections are automatically saved in your browser for future reference.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Church Fathers Commentary Section -->
+            <section class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Church Fathers Commentary</h2>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="section-content">
+                    <p>Explore the rich theological insights of early Church leaders on the Eucharist:</p>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">The Didache (c. 70 AD) - Earliest Liturgical Instructions</button>
+                        <div class="expand-content">
+                            <div class="church-father-quote">
+                                "Now concerning the Eucharist, give thanks this way. First, concerning the cup: 'We thank thee, our Father, for the holy vine of David Thy servant, which You madest known to us through Jesus Thy Servant; to Thee be the glory for ever.' And concerning the broken bread: 'We thank Thee, our Father, for the life and knowledge which You madest known to us through Jesus Thy Servant; to Thee be the glory for ever.'"
+                                <div class="quote-author">— The Didache, Chapter 9</div>
+                            </div>
+                            <p><em>Context:</em> The Didache provides our earliest written instructions for celebrating the Eucharist, emphasizing thanksgiving and the connection to Jesus as God's servant.</p>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">Ignatius of Antioch (c. 108 AD) - Unity and Real Presence</button>
+                        <div class="expand-content">
+                            <div class="church-father-quote">
+                                "I have no taste for corruptible food nor for the pleasures of this life. I desire the bread of God, the heavenly bread, the bread of life, which is the flesh of Jesus Christ, the Son of God, who became afterwards of the seed of David and Abraham; and I desire the drink of God, namely His blood, which is incorruptible love and eternal life."
+                                <div class="quote-author">— Letter to the Romans, 7:3</div>
+                            </div>
+                            <p><em>Context:</em> Writing on his way to martyrdom, Ignatius emphasizes the Eucharist as spiritual food that connects us to Christ's incarnation and eternal life.</p>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">Justin Martyr (c. 150 AD) - Liturgical Description</button>
+                        <div class="expand-content">
+                            <div class="church-father-quote">
+                                "And on the day called Sunday, all who live in cities or in the country gather together to one place, and the memoirs of the apostles or the writings of the prophets are read... Then we all rise together and pray, and... bread and wine and water are brought, and the president in like manner offers prayers and thanksgivings, according to his ability, and the people assent, saying Amen."
+                                <div class="quote-author">— First Apology, 67</div>
+                            </div>
+                            <p><em>Context:</em> Justin provides the earliest detailed description of Christian Sunday worship, showing how Scripture reading, prayer, and Eucharist formed the core of early liturgy.</p>
+                        </div>
+                    </div>
+
+                    <div class="expandable">
+                        <button class="expand-toggle" onclick="toggleExpand(this)">Augustine of Hippo (c. 400 AD) - Mystery and Faith</button>
+                        <div class="expand-content">
+                            <div class="church-father-quote">
+                                "If you are the body and members of Christ, then it is your sacrament that is placed on the table of the Lord; it is your sacrament that you receive. To that which you are you respond 'Amen' ('yes, it is true!') and by responding to it you assent to it. For you hear the words, 'the Body of Christ' and respond 'Amen.' Be then a member of the Body of Christ that your Amen may be true."
+                                <div class="quote-author">— Sermon 272</div>
+                            </div>
+                            <p><em>Context:</em> Augustine connects the Eucharistic body of Christ with the ecclesial body of Christ, emphasizing that receiving Communion calls us to live as the Church.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Communion Explainer - Interactive Learning Tool</p>
+            <p>Deepening understanding of the sacred Eucharist through Scripture and tradition</p>
+        </div>
+    </footer>
+
+    <script>
+        // Section toggle functionality
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.textContent = '+';
+            } else {
+                content.classList.add('active');
+                icon.textContent = '−';
+            }
+        }
+
+        // Expandable content toggle
+        function toggleExpand(button) {
+            const content = button.nextElementSibling;
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                button.textContent = button.textContent.replace('Hide', 'Explore').replace('View', 'Explore');
+            } else {
+                content.classList.add('active');
+                button.textContent = button.textContent.replace('Explore', 'Hide').replace('View', 'Hide');
+            }
+        }
+
+        // Text highlighting functionality
+        function highlightText(element) {
+            element.style.background = 'linear-gradient(120deg, #00adee60 0%, #00adee60 100%)';
+            setTimeout(() => {
+                element.style.background = 'linear-gradient(120deg, #00adee20 0%, #00adee20 100%)';
+            }, 2000);
+        }
+
+        // Quiz functionality
+        let selectedScripture = null;
+        let selectedTheme = null;
+        let correctMatches = 0;
+
+        function selectScripture(element) {
+            // Clear previous selections
+            document.querySelectorAll('.scripture-option').forEach(el => {
+                el.classList.remove('correct', 'incorrect');
+                el.style.background = 'white';
+            });
+            
+            selectedScripture = element;
+            element.style.background = '#e3f2fd';
+            
+            if (selectedTheme) {
+                checkMatch();
+            }
+        }
+
+        function selectTheme(element) {
+            // Clear previous selections
+            document.querySelectorAll('.theme-option').forEach(el => {
+                el.classList.remove('correct', 'incorrect');
+                el.style.background = 'white';
+            });
+            
+            selectedTheme = element;
+            element.style.background = '#e8f5e8';
+            
+            if (selectedScripture) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const scriptureTheme = selectedScripture.dataset.theme;
+            const themeTheme = selectedTheme.dataset.theme;
+            
+            if (scriptureTheme === themeTheme) {
+                selectedScripture.classList.add('correct');
+                selectedTheme.classList.add('correct');
+                correctMatches++;
+                
+                if (correctMatches === 4) {
+                    setTimeout(() => {
+                        alert('Excellent! You\'ve successfully matched all scriptures with their theological themes. This exercise helps us see how different aspects of Communion are woven throughout Scripture.');
+                    }, 500);
+                }
+            } else {
+                selectedScripture.classList.add('incorrect');
+                selectedTheme.classList.add('incorrect');
+                
+                setTimeout(() => {
+                    selectedScripture.classList.remove('incorrect');
+                    selectedTheme.classList.remove('incorrect');
+                    selectedScripture.style.background = 'white';
+                    selectedTheme.style.background = 'white';
+                }, 1500);
+            }
+            
+            selectedScripture = null;
+            selectedTheme = null;
+        }
+
+        // Reflection functionality
+        function saveReflections() {
+            const reflections = {
+                reflection1: document.getElementById('reflection1').value,
+                reflection2: document.getElementById('reflection2').value,
+                reflection3: document.getElementById('reflection3').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('communionReflections', JSON.stringify(reflections));
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Saved! ✓';
+            button.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(135deg, #383f94 0%, #00adee 100%)';
+            }, 2000);
+        }
+
+        function loadReflections() {
+            const saved = localStorage.getItem('communionReflections');
+            
+            if (saved) {
+                const reflections = JSON.parse(saved);
+                document.getElementById('reflection1').value = reflections.reflection1 || '';
+                document.getElementById('reflection2').value = reflections.reflection2 || '';
+                document.getElementById('reflection3').value = reflections.reflection3 || '';
+                
+                // Show success message
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = 'Loaded! ✓';
+                button.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'linear-gradient(135deg, #6c757d 0%, #495057 100%)';
+                }, 2000);
+            } else {
+                alert('No previous reflections found. Start writing your thoughts and save them for future reference!');
+            }
+        }
+
+        // Auto-save reflections as user types
+        document.addEventListener('DOMContentLoaded', function() {
+            const reflectionInputs = document.querySelectorAll('.reflection-input');
+            
+            reflectionInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // Auto-save after 2 seconds of no typing
+                    clearTimeout(this.saveTimeout);
+                    this.saveTimeout = setTimeout(() => {
+                        const reflections = {
+                            reflection1: document.getElementById('reflection1').value,
+                            reflection2: document.getElementById('reflection2').value,
+                            reflection3: document.getElementById('reflection3').value,
+                            timestamp: new Date().toISOString()
+                        };
+                        localStorage.setItem('communionReflections', JSON.stringify(reflections));
+                    }, 2000);
+                });
+            });
+            
+            // Load saved reflections on page load
+            loadReflections();
+        });
+
+        // Smooth scrolling for any internal links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Open first section by default
+            const firstSection = document.querySelector('.section-header');
+            if (firstSection) {
+                toggleSection(firstSection);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98326c822000312e',t:'MTc1ODU1MDYyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
