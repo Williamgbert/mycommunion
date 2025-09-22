@@ -38,6 +38,12 @@
             }
         }
 
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+        }
+
         header {
             background: linear-gradient(135deg, #383f94 0%, #00adee 100%);
             color: white;
@@ -55,6 +61,30 @@
         header p {
             font-size: 1.1rem;
             opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 0;
+            }
+            
+            header h1 {
+                font-size: 1.75rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            header p {
+                font-size: 0.9rem;
+            }
         }
 
         main {
@@ -95,6 +125,34 @@
             font-size: 1.3rem;
         }
 
+        @media (max-width: 768px) {
+            .section-header {
+                padding: 1.25rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section-content.active {
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header {
+                padding: 1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .section-content.active {
+                padding: 1rem;
+            }
+        }
+
         .toggle-icon {
             font-size: 1.5rem;
             transition: transform 0.3s ease;
@@ -130,47 +188,97 @@
         }
 
         .tooltip {
-            position: relative;
             display: inline;
             cursor: pointer;
             color: #00adee;
             font-weight: 600;
             border-bottom: 1px dotted #00adee;
+            transition: color 0.3s ease;
+        }
+
+        .tooltip:hover {
+            color: #0088cc;
         }
 
         .tooltip-content {
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #333;
-            color: white;
-            padding: 0.8rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            white-space: nowrap;
-            max-width: 250px;
-            white-space: normal;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: none;
         }
 
-        .tooltip:hover .tooltip-content {
-            opacity: 1;
-            visibility: visible;
+        /* Popup Modal Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 99999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
         }
 
-        .tooltip-content::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 6px solid transparent;
-            border-top-color: #333;
+        .popup-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: popupSlideIn 0.3s ease-out;
+        }
+
+        @keyframes popupSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .popup-title {
+            color: #383f94;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .popup-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .popup-close:hover {
+            background: #f8f9fa;
+            color: #383f94;
+        }
+
+        .popup-text {
+            color: #333;
+            line-height: 1.6;
+            font-size: 1rem;
         }
 
         .church-father-quote {
@@ -296,6 +404,43 @@
             box-shadow: 0 0 0 3px #00adee;
         }
 
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 1.5rem;
+            }
+            
+            .timeline::before {
+                left: 0.75rem;
+            }
+            
+            .timeline-item::before {
+                left: -1.25rem;
+                width: 10px;
+                height: 10px;
+            }
+            
+            .timeline-item {
+                padding: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline {
+                padding-left: 1.25rem;
+            }
+            
+            .timeline::before {
+                left: 0.5rem;
+            }
+            
+            .timeline-item::before {
+                left: -1rem;
+                width: 8px;
+                height: 8px;
+            }
+        }
+
         .timeline-date {
             font-weight: 600;
             color: #383f94;
@@ -314,6 +459,24 @@
             transition: all 0.3s ease;
             display: inline-block;
             text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.95rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn {
+                padding: 0.7rem 1rem;
+                font-size: 0.9rem;
+                width: 100%;
+                margin-bottom: 0.75rem;
+                margin-left: 0 !important;
+            }
         }
 
         .btn:hover {
@@ -365,14 +528,14 @@
             margin-top: 3rem;
         }
 
-        @media (max-width: 768px) {
-            .tooltip-content {
-                position: fixed;
-                bottom: 20px;
-                left: 20px;
-                right: 20px;
-                transform: none;
-                max-width: none;
+        @media (max-width: 480px) {
+            .popup-content {
+                padding: 1.5rem;
+                margin: 0.5rem;
+            }
+            
+            .popup-title {
+                font-size: 1.1rem;
             }
         }
     </style>
@@ -674,6 +837,19 @@
         </div>
     </main>
 
+    <!-- Popup Modal -->
+    <div id="tooltip-popup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3 id="popup-title" class="popup-title">Definition</h3>
+                <button class="popup-close" onclick="closePopup()">&times;</button>
+            </div>
+            <div id="popup-text" class="popup-text">
+                <!-- Tooltip content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div class="container">
             <p>&copy; 2024 Communion Explainer - Interactive Learning Tool</p>
@@ -824,8 +1000,6 @@
                     button.textContent = originalText;
                     button.style.background = 'linear-gradient(135deg, #6c757d 0%, #495057 100%)';
                 }, 2000);
-            } else {
-                alert('No previous reflections found. Start writing your thoughts and save them for future reference!');
             }
         }
 
@@ -849,8 +1023,51 @@
                 });
             });
             
-            // Load saved reflections on page load
-            loadReflections();
+            // Auto-load functionality removed to prevent popup messages
+        });
+
+        // Popup functionality
+        function openPopup(title, content) {
+            const popup = document.getElementById('tooltip-popup');
+            const popupTitle = document.getElementById('popup-title');
+            const popupText = document.getElementById('popup-text');
+            
+            popupTitle.textContent = title;
+            popupText.textContent = content;
+            
+            popup.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('tooltip-popup');
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        function handleTooltipClick(event) {
+            event.preventDefault();
+            const tooltip = event.currentTarget;
+            const tooltipContent = tooltip.querySelector('.tooltip-content');
+            const title = tooltip.textContent.trim();
+            const content = tooltipContent.textContent.trim();
+            
+            openPopup(title, content);
+        }
+
+        // Close popup when clicking outside content area
+        document.addEventListener('click', function(event) {
+            const popup = document.getElementById('tooltip-popup');
+            if (event.target === popup) {
+                closePopup();
+            }
+        });
+
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closePopup();
+            }
         });
 
         // Smooth scrolling for any internal links
@@ -860,7 +1077,13 @@
             if (firstSection) {
                 toggleSection(firstSection);
             }
+            
+            // Add click handlers to tooltips for popup functionality
+            document.querySelectorAll('.tooltip').forEach(tooltip => {
+                tooltip.addEventListener('click', handleTooltipClick);
+            });
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98326c822000312e',t:'MTc1ODU1MDYyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9832b2ad840ee592',t:'MTc1ODU1MzQ5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
+
